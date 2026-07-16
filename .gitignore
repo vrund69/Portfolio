@@ -1,0 +1,32 @@
+# OS Metadata Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs and Text Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Raw Images / Backups (excluding optimized profile.png)
+ChatGPT Image*
+*.bak
+
+# Logs and DB files
+*.log
+*.sqlite
+
+# Future node / build configurations
+node_modules/
+dist/
+build/
+out/
+.npm/
+
+
+*.pdf
+implementation_plan.md
