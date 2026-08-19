@@ -30,3 +30,4 @@ out/
 
 *.pdf
 implementation_plan.md
+.env

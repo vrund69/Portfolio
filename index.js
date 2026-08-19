@@ -136,23 +136,45 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.disabled = true;
       submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
 
-      // Simulate network request
-      setTimeout(() => {
-        formStatus.textContent = `Thanks ${name}! Your message has been sent successfully. Vrund will get back to you soon.`;
-        formStatus.className = 'form-status success';
-        
-        // Reset form
-        contactForm.reset();
-        
+      // Perform actual network request
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ name, email, message })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          formStatus.textContent = `Thanks ${name}! Your message has been sent successfully. Vrund will get back to you soon.`;
+          formStatus.className = 'form-status success';
+          
+          // Reset form
+          contactForm.reset();
+        } else {
+          formStatus.textContent = data.error || 'Failed to send message. Please try again.';
+          formStatus.className = 'form-status error';
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        formStatus.textContent = 'Network error. Please try again later.';
+        formStatus.className = 'form-status error';
+      })
+      .finally(() => {
         // Restore submit button
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalBtnHtml;
+        formStatus.style.display = 'block';
 
         // Fade out success message after 5 seconds
-        setTimeout(() => {
-          formStatus.style.display = 'none';
-        }, 5000);
-      }, 1500);
+        if (formStatus.className.includes('success')) {
+          setTimeout(() => {
+            formStatus.style.display = 'none';
+          }, 5000);
+        }
+      });
     });
   }
 
